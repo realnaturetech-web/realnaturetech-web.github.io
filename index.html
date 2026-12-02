@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAVIA Calculator | Track your GPA and CWA</title>
+<meta name="description" content="GRAVIA (Grade Value Intelligence Analyzer) helps students track semesters, manage resits, estimate results and export reports. Supports GPA and CWA grading systems.">
+<meta property="og:title" content="GRAVIA GPA Calculator">
+<meta property="og:description" content="Track your GPA or CWA, manage resits, estimate results and export reports. Your data stays on your phone.">
+<meta property="og:type" content="website">
+<link rel="icon" href="gravia-logo.png">
+<style>
+:root{--bg:#F4F7FC;--card:#fff;--text:#14231c;--muted:#5b6b78;--blue:#2563eb;--navy:#0E1340;--gold:#D4AF37;--line:#e3e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1220;--card:#151D2E;--text:#EAF0F8;--muted:#9aa7b8;--blue:#6ea0ff;--line:#243049}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--blue)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:960px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);text-decoration:none}
+.brand img,.brand .mark{width:36px;height:36px;border-radius:9px;object-fit:cover}
+.mark{display:grid;place-items:center;background:var(--navy);color:var(--gold)}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{text-decoration:none;font-weight:600;color:var(--muted)}
+.hero{background:linear-gradient(160deg,var(--navy),#1e3a8a);color:#fff;text-align:center;padding:56px 20px 64px}
+.hero .logo{width:96px;height:96px;border-radius:24px;margin:0 auto 18px;display:block;border:2px solid var(--gold);object-fit:cover;background:var(--navy)}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15}
+.hero .tag{color:var(--gold);font-weight:700;margin-top:6px;font-size:clamp(15px,3vw,18px)}
+.hero p.lead{max-width:620px;margin:16px auto 0;font-size:clamp(16px,3.4vw,19px);opacity:.92}
+.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)}
+.store svg{width:24px;height:24px;fill:currentColor;flex:none}
+.store small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
+.store b{display:block;font-size:16px;line-height:1.2}
+.store.play{background:#fff;color:#0E1340;border-color:#fff}
+.store.soon{opacity:.65;cursor:not-allowed;pointer-events:none}
+section{padding:52px 0}
+h2{font-size:clamp(22px,4.5vw,30px);text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 32px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:17px;margin:12px 0 4px}
+.card p{font-size:15px;color:var(--muted)}
+.ic{width:44px;height:44px;border-radius:12px;background:rgba(37,99,235,.12);color:var(--blue);display:grid;place-items:center}
+.ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 22px 70px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.step b{display:block;font-size:16px}.step span{font-size:15px;color:var(--muted)}
+.privacy{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.privacy .wrap{max-width:720px;text-align:center}
+.privacy p{color:var(--muted)}
+.cta{text-align:center}
+.cta .stores{margin-top:20px}
+.cta .store{border-color:var(--line);color:var(--text);background:var(--card)}
+.cta .store.play{background:var(--navy);color:#fff;border-color:var(--navy)}
+footer{padding:32px 20px 40px;text-align:center;color:var(--muted);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:12px}
+footer a{font-weight:600;text-decoration:none}
+.fine{max-width:640px;margin:10px auto 0;font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="gravia-logo.png" alt="" onerror="this.outerHTML='<span class=&quot;mark&quot;>G</span>'">GRAVIA</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</header>
+
+<div class="hero">
+  <img class="logo" src="gravia-logo.png" alt="GRAVIA logo" onerror="this.style.display='none'">
+  <h1>GRAVIA Calculator</h1>
+  <div class="tag">Grade Value Intelligence Analyzer</div>
+  <p class="lead">Track your GPA or CWA, manage resits, estimate your results and export professional reports. Built for students, and your data stays on your phone.</p>
+  <div class="stores">
+    <a class="store play" id="playBtn" href="https://play.google.com/store/apps/details?id=com.gravia.app" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19a1 1 0 001.5.86l16-9.5a1 1 0 000-1.72l-16-9.5A1 1 0 004 2.5z"/></svg>
+      <span><small>GET IT ON</small><b>Google Play</b></span></a>
+    <a class="store soon" id="appStoreBtn" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-.156-2-1.09-3.675-1.09-4.61zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+      <span><small>COMING SOON</small><b>App Store</b></span></a>
+  </div>
+</div>
+
+<section id="features"><div class="wrap">
+  <h2>Everything you need to track your results</h2>
+  <p class="sub">Whether your school uses GPA or CWA, GRAVIA sets itself up for you.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Your school, your rules</h3><p>Pick your institution at setup. Grading scale, pass mark and classification follow your school, and you can customize them.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2z"/><path d="M22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/></svg></div><h3>Semesters and courses</h3><p>Add semesters and courses with grades or scores. Your semester and cumulative results update automatically.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-15.5 6.2M3 12A9 9 0 0118.5 5.8"/><path d="M18 2v4h-4M6 22v-4h4"/></svg></div><h3>Resit management</h3><p>Handle resits the way your institution does, with the replacement or count-both policy.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Analytics</h3><p>See your trend, best semester, grade distribution and achievements at a glance.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Grade estimator</h3><p>Add predicted courses and see how they could change your CGPA or CWA and your classification.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><h3>Reports and backups</h3><p>Export a PDF report of your results, and back up your data as a file you can restore later.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Get started in three steps</h2>
+  <p class="sub">No account and no sign-up.</p>
+  <div class="steps">
+    <div class="step"><b>Choose your school</b><span>GRAVIA loads the grading rules for your institution.</span></div>
+    <div class="step"><b>Add your courses</b><span>Enter your semesters, credit hours and grades or scores.</span></div>
+    <div class="step"><b>Track and share</b><span>Watch your results, estimate the next semester and export a report.</span></div>
+  </div>
+</div></section>
+
+<div class="privacy"><section><div class="wrap">
+  <h2>Private by design</h2>
+  <p>Your grades are stored on your own phone. GRAVIA has no accounts and does not send your academic data to our servers. The app shows ads through Google AdMob. Read the <a href="privacy.html">Privacy Policy</a> for details.</p>
+</div></section></div>
+
+<section class="cta"><div class="wrap">
+  <h2>Download GRAVIA</h2>
+  <p class="sub" style="margin-bottom:0">Take control of your academic progress.</p>
+  <div class="stores">
+    <a class="store play" id="playBtn2" href="https://play.google.com/store/apps/details?id=com.gravia.app" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19a1 1 0 001.5.86l16-9.5a1 1 0 000-1.72l-16-9.5A1 1 0 004 2.5z"/></svg>
+      <span><small>GET IT ON</small><b>Google Play</b></span></a>
+    <a class="store soon" id="appStoreBtn2" aria-disabled="true"><span><small>COMING SOON</small><b>App Store</b></span></a>
+  </div>
+</div></section>
+
+<footer>
+  <nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:realnaturetech@gmail.com">Contact</a></nav>
+  <div>&copy; <span id="yr">2026</span> NatureTech. All rights reserved.</div>
+  <p class="fine">GRAVIA provides calculations for guidance only. Results are not official academic records. Always confirm with your institution.</p>
+</footer>
+
+<script>
+// Set each store to true when its app is available.
+var PLAY_STORE_LIVE = false;
+var APP_STORE_LIVE = true;
+
+// Add the real App Store URL when the iOS app is published.
+var APP_STORE_URL = "https://apps.apple.com/gh/app/trec-gpa-calculator/id1578801084";
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+function setStoreAvailability(ids, isLive, url) {
+  ids.forEach(function (id) {
+    var button = document.getElementById(id);
+    if (!button) return;
+
+    var label = button.querySelector("small");
+    if (isLive && url) {
+      button.href = url;
+      button.classList.remove("soon");
+      button.removeAttribute("aria-disabled");
+      if (label) label.textContent = "DOWNLOAD ON";
+    } else {
+      button.removeAttribute("href");
+      button.classList.add("soon");
+      button.setAttribute("aria-disabled", "true");
+      if (label) label.textContent = "COMING SOON";
+    }
+  });
+}
+
+setStoreAvailability(["playBtn", "playBtn2"], PLAY_STORE_LIVE,
+  "https://play.google.com/store/apps/details?id=com.gravia.app");
+
+setStoreAvailability(["appStoreBtn", "appStoreBtn2"], APP_STORE_LIVE,
+  APP_STORE_URL);
+</script>
+</body>
+</html>
