@@ -131,7 +131,7 @@ footer a{font-weight:600;text-decoration:none}
 <script>
 // Set each store to true when its app is available.
 var PLAY_STORE_LIVE = false;
-var APP_STORE_LIVE = true;
+var APP_STORE_LIVE = false;
 
 // Add the real App Store URL when the iOS app is published.
 var APP_STORE_URL = "https://apps.apple.com/gh/app/trec-gpa-calculator/id1578801084";
@@ -152,7 +152,7 @@ function setStoreAvailability(ids, isLive, url) {
     } else {
       button.removeAttribute("href");
       button.classList.add("soon");
-      button.setAttribute("aria-disabled", "false");
+      button.setAttribute("aria-disabled", "true");
       if (label) label.textContent = "COMING SOON";
     }
   });
