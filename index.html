@@ -152,7 +152,7 @@ function setStoreAvailability(ids, isLive, url) {
     } else {
       button.removeAttribute("href");
       button.classList.add("soon");
-      button.setAttribute("aria-disabled", "true");
+      button.setAttribute("aria-disabled", "false");
       if (label) label.textContent = "COMING SOON";
     }
   });
